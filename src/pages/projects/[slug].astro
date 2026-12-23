@@ -1,0 +1,170 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import projects from "../../data/projects.json";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<Layout title={`${project.title} | Case Study`} description={project.summary}>
+  <article class="case-study">
+    <a href="/" class="back-link">
+      &larr; Back to Portfolio Hub
+    </a>
+
+    <div class="meta">
+      <span>{project.category}</span>
+      <span>&bull;</span>
+      <span>{project.status}</span>
+    </div>
+
+    <h1>{project.title}</h1>
+    <p class="lead">{project.summary}</p>
+
+    <div class="stack-row">
+      {project.stack.map((tech) => (
+        <span class="tech-pill">{tech}</span>
+      ))}
+    </div>
+
+    <div class="details-grid">
+      <section class="detail-box">
+        <h2>The Problem</h2>
+        <p>{project.problem}</p>
+      </section>
+
+      <section class="detail-box">
+        <h2>Architecture &amp; Stack</h2>
+        <p>{project.architecture}</p>
+      </section>
+    </div>
+
+    {(project.liveUrl || project.repoUrl) && (
+      <div class="links">
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="btn-primary"
+          >
+            Visit Live Site
+          </a>
+        )}
+        {project.repoUrl && (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="btn-secondary"
+          >
+            View GitHub Repo
+          </a>
+        )}
+      </div>
+    )}
+  </article>
+</Layout>
+
+<style>
+  .case-study {
+    max-width: 780px;
+    padding: 48px 0;
+  }
+
+  .back-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .meta {
+    display: flex;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 10px 0 14px;
+  }
+
+  .lead {
+    color: var(--muted);
+    font-size: 1.08rem;
+    margin-bottom: 20px;
+  }
+
+  .stack-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .tech-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+  }
+
+  .details-grid {
+    display: grid;
+    gap: 18px;
+  }
+
+  .detail-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+  }
+
+  .detail-box h2 {
+    font-size: 1.05rem;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .detail-box p {
+    color: #d4d4d8;
+    font-size: 0.95rem;
+  }
+
+  .links {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #09090b;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+</style>

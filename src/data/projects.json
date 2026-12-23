@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "double-j-gulf-services",
+    "title": "Double J Gulf Services",
+    "category": "Website",
+    "status": "In Progress",
+    "stack": ["HTML", "CSS", "Web3Forms", "Cloudflare Pages"],
+    "summary": "4-page commercial dockside supply delivery site for Louisiana oilfield ports with PO billing and manifest request forms.",
+    "problem": "Offshore vessels and shorebases needed a fast, mobile-friendly way to submit grocery and supply manifests without phone tag.",
+    "architecture": "Multi-page static HTML/CSS with custom CSS variables, responsive grids, and Web3Forms dispatch routing.",
+    "liveUrl": "",
+    "repoUrl": ""
+  },
+  {
+    "slug": "em3w-digital-productionz",
+    "title": "EM3W Digital ProductionZ",
+    "category": "Website",
+    "status": "In Progress",
+    "stack": ["Vite", "Svelte", "Svelte Flow", "TypeScript"],
+    "summary": "Creative media studio landing page featuring an interactive 8-node production pipeline and quote request form.",
+    "problem": "Prospective video and audio clients needed a clear, engaging view of how a project moves from discovery to final delivery.",
+    "architecture": "Vite + Svelte 5 SPA using @xyflow/svelte for the interactive workflow canvas and Formspree/Tally for quote intake.",
+    "liveUrl": "",
+    "repoUrl": ""
+  },
+  {
+    "slug": "gulf-coast-dock-planner",
+    "title": "Gulf Coast Tide, Wind & Dock Window Planner",
+    "category": "Web App",
+    "status": "Planned",
+    "stack": ["Vite", "JavaScript", "NOAA API", "Open-Meteo"],
+    "summary": "Marine operations dashboard scoring optimal dock-loading windows for Cameron, Intracoastal City, and Port Fourchon.",
+    "problem": "Dock crews and dispatchers check multiple weather and tide sites before scheduling offshore supply runs.",
+    "architecture": "Client-side fetches to public NOAA CO-OPS tide endpoints and Open-Meteo marine forecasts with threshold scoring.",
+    "liveUrl": "",
+    "repoUrl": ""
+  },
+  {
+    "slug": "css-component-sandbox",
+    "title": "Interactive CSS & Component Sandbox",
+    "category": "Web App",
+    "status": "Planned",
+    "stack": ["React", "Vite", "CSS"],
+    "summary": "Visual UI playground for tweaking shadows, gradients, borders, and layouts with one-click CSS code export.",
+    "problem": "Tuning component spacing, shadows, and color contrast in raw stylesheets takes repetitive trial and error.",
+    "architecture": "Controlled React state driving live inline preview styles and a formatted CSS/Tailwind snippet generator.",
+    "liveUrl": "",
+    "repoUrl": ""
+  },
+  {
+    "slug": "crew-hitch-dispatch-board",
+    "title": "Crew & Hitch Dispatch Board",
+    "category": "Web App",
+    "status": "Planned",
+    "stack": ["Next.js", "React", "TypeScript"],
+    "summary": "Kanban-style logistics board tracking manifests across Pulling, Packing, Out for Delivery, and Delivered stages.",
+    "problem": "Multi-driver dock deliveries require clear visibility into which manifests are packed, assigned, and on the road.",
+    "architecture": "Next.js App Router with column state transitions, driver/PO filtering, and localStorage persistence.",
+    "liveUrl": "",
+    "repoUrl": ""
+  }
+]

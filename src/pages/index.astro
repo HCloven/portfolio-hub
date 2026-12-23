@@ -1,16 +1,174 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import projects from "../data/projects.json";
+
+const totalCount = projects.length;
+const inProgressCount = projects.filter(
+  (p) => p.status === "In Progress",
+).length;
+const liveCount = projects.filter((p) => p.status === "Live").length;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Developer Portfolio Hub">
+  <section class="hero">
+    <span class="pill">Websites &amp; Web Applications</span>
+    <h1>
+      Building Clean, Practical <span>Web Software</span>
+    </h1>
+    <p>
+      A living index of my websites and interactive web apps built with
+      HTML/CSS/JS, Svelte, React, Next.js, Vite, and Astro.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat">
+        <strong>{totalCount}</strong>
+        <span>Total Projects</span>
+      </div>
+      <div class="stat">
+        <strong>{inProgressCount}</strong>
+        <span>In Progress</span>
+      </div>
+      <div class="stat">
+        <strong>{liveCount}</strong>
+        <span>Live</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects-section">
+    <div class="section-header">
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="All">
+          All
+        </button>
+        <button class="filter-btn" data-filter="Website">
+          Websites
+        </button>
+        <button class="filter-btn" data-filter="Web App">
+          Web Apps
+        </button>
+      </div>
+    </div>
+
+    <div class="grid" id="project-grid">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const buttons = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll<HTMLElement>(".project-card");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const filter = btn.getAttribute("data-filter");
+      cards.forEach((card) => {
+        const category = card.getAttribute("data-category");
+        card.style.display =
+          filter === "All" || category === filter ? "flex" : "none";
+      });
+    });
+  });
+</script>
+
+<style>
+  .hero {
+    padding: 64px 0 40px;
+    max-width: 720px;
+  }
+
+  .pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: rgba(6, 182, 212, 0.12);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    margin: 16px 0;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .stat strong {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--text);
+  }
+
+  .stat span {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .projects-section {
+    padding-top: 24px;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .filter-btn.active {
+    background: var(--accent);
+    color: #09090b;
+    border-color: var(--accent);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+</style>
